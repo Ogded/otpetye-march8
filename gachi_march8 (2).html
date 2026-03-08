@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С 8 Марта, братья 💪</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #FFD700;
+    --pink: #FF69B4;
+    --deep: #1a0010;
+    --muscle: #8B0057;
+    --cream: #FFF5E1;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--deep);
+    font-family: 'Oswald', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><text y='28' font-size='28'>💪</text></svg>") 16 16, auto;
+  }
+
+  /* Background noise */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background: 
+      radial-gradient(ellipse at 20% 80%, rgba(139,0,87,0.4) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(255,105,180,0.2) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, rgba(255,215,0,0.05) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ОТПЕТЫЕ background watermark */
+  .bg-text {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 2;
+    overflow: hidden;
+  }
+  .bg-text-inner {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(8rem, 22vw, 18rem);
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(255, 105, 180, 0.12);
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    user-select: none;
+    transform: rotate(-15deg) translateY(0);
+    animation: bgPulse 6s ease-in-out infinite alternate;
+    text-shadow: 0 0 80px rgba(255,105,180,0.06);
+  }
+  @keyframes bgPulse {
+    from { -webkit-text-stroke: 2px rgba(255,105,180,0.10); transform: rotate(-15deg) scale(1); }
+    to   { -webkit-text-stroke: 2px rgba(255,215,0,0.18);   transform: rotate(-15deg) scale(1.04); }
+  }
+
+  .scanlines {
+    position: fixed; inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.15) 2px,
+      rgba(0,0,0,0.15) 4px
+    );
+    pointer-events: none;
+    z-index: 99;
+    opacity: 0.4;
+  }
+
+  /* Floating emojis */
+  .floaties { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+  .floaty {
+    position: absolute;
+    font-size: 2rem;
+    animation: floatUp linear infinite;
+    opacity: 0.3;
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.4; }
+    90%  { opacity: 0.3; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* MAIN CONTAINER */
+  .container {
+    position: relative;
+    z-index: 10;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+    text-align: center;
+  }
+
+  /* BADGE */
+  .badge {
+    display: inline-block;
+    background: var(--pink);
+    color: var(--deep);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 4px;
+    padding: 6px 20px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 20px var(--pink);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{box-shadow:0 0 20px var(--pink)} 50%{box-shadow:0 0 40px var(--pink), 0 0 60px rgba(255,105,180,0.5)} }
+
+  /* MAIN TITLE */
+  .title-wrap {
+    margin-bottom: 10px;
+    position: relative;
+  }
+  .title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 18vw, 10rem);
+    line-height: 0.9;
+    color: var(--gold);
+    text-shadow:
+      0 0 20px var(--gold),
+      0 0 60px rgba(255,215,0,0.4),
+      4px 4px 0 var(--muscle),
+      8px 8px 0 rgba(139,0,87,0.5);
+    animation: flicker 4s ease-in-out infinite;
+    letter-spacing: 2px;
+  }
+  @keyframes flicker {
+    0%,95%,100% { opacity: 1; }
+    96% { opacity: 0.85; text-shadow: 0 0 5px var(--gold); }
+    97% { opacity: 1; }
+    98% { opacity: 0.9; }
+  }
+
+  .subtitle {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1.5rem, 6vw, 3rem);
+    color: var(--pink);
+    letter-spacing: 8px;
+    text-shadow: 0 0 15px var(--pink);
+    margin-bottom: 30px;
+    animation: glow 3s ease-in-out infinite alternate;
+  }
+  @keyframes glow {
+    from { text-shadow: 0 0 10px var(--pink); }
+    to   { text-shadow: 0 0 30px var(--pink), 0 0 60px rgba(255,105,180,0.6); }
+  }
+
+  /* DIVIDER */
+  .divider {
+    display: flex; align-items: center; gap: 16px;
+    margin: 20px 0;
+    color: var(--gold);
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .divider span { font-size: 1.5rem; }
+
+  /* CARD */
+  .card {
+    background: linear-gradient(135deg, rgba(139,0,87,0.3), rgba(26,0,16,0.8));
+    border: 1px solid rgba(255,215,0,0.3);
+    border-radius: 4px;
+    padding: 36px 32px;
+    margin: 30px 0;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 0 60px rgba(139,0,87,0.2), 0 0 40px rgba(255,105,180,0.1);
+  }
+  .card::before {
+    content: '💪';
+    position: absolute; top: -20px; right: -20px;
+    font-size: 8rem;
+    opacity: 0.05;
+    transform: rotate(-15deg);
+  }
+
+  .greeting-text {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    color: var(--cream);
+    line-height: 1.8;
+    letter-spacing: 0.5px;
+  }
+  .greeting-text .highlight {
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 1.1em;
+    text-shadow: 0 0 10px rgba(255,215,0,0.5);
+  }
+  .greeting-text .pink {
+    color: var(--pink);
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(255,105,180,0.5);
+  }
+
+  /* QUOTES */
+  .quote-block {
+    margin: 30px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .quote {
+    background: rgba(255,215,0,0.05);
+    border-left: 3px solid var(--gold);
+    padding: 16px 20px;
+    text-align: left;
+    border-radius: 0 4px 4px 0;
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .quote:hover {
+    background: rgba(255,215,0,0.1);
+    border-left-color: var(--pink);
+    transform: translateX(6px);
+  }
+  .quote-text {
+    color: var(--cream);
+    font-style: italic;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  .quote-author {
+    color: var(--gold);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    margin-top: 8px;
+    font-family: 'Bebas Neue', sans-serif;
+  }
+
+  /* BOTTOM */
+  .bottom-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1.2rem, 4vw, 2rem);
+    color: var(--gold);
+    letter-spacing: 4px;
+    margin: 40px 0 20px;
+    text-shadow: 0 0 20px rgba(255,215,0,0.4);
+  }
+
+  .emoji-row {
+    font-size: 2.5rem;
+    letter-spacing: 8px;
+    margin-bottom: 40px;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  /* BUTTON */
+  .btn {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--muscle), var(--pink));
+    color: white;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 4px;
+    padding: 16px 48px;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 0 30px rgba(255,105,180,0.4);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.15));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .btn:hover { transform: scale(1.05); box-shadow: 0 0 60px rgba(255,105,180,0.7); }
+  .btn:hover::after { opacity: 1; }
+  .btn:active { transform: scale(0.98); }
+
+  /* Confetti burst on click */
+  .burst {
+    position: fixed;
+    pointer-events: none;
+    font-size: 2rem;
+    z-index: 200;
+    animation: burstAnim 1.2s ease-out forwards;
+  }
+  @keyframes burstAnim {
+    0%   { transform: translate(0,0) scale(0); opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) scale(1.5); opacity: 0; }
+  }
+
+  .footer {
+    margin-top: 50px;
+    color: rgba(255,215,0,0.3);
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    font-family: 'Bebas Neue', sans-serif;
+  }
+</style>
+</head>
+<body>
+
+<div class="scanlines"></div>
+
+<!-- ОТПЕТЫЕ background -->
+<div class="bg-text">
+  <div class="bg-text-inner">ОТПЕТЫЕ</div>
+</div>
+
+<!-- Floating emojis -->
+<div class="floaties" id="floaties"></div>
+
+<div class="container">
+
+  <div class="badge">OFFICIAL ANNOUNCEMENT</div>
+
+  <div class="title-wrap">
+    <div class="title">8<br>МАРТА</div>
+  </div>
+
+  <div class="subtitle">ДЛЯ НАСТОЯЩИХ МУЖИКОВ</div>
+
+  <div class="divider"><span>💪</span></div>
+
+  <div class="card">
+    <p class="greeting-text">
+      Дорогие <span class="highlight">братья по серверу</span>!<br><br>
+
+      Сегодня — <span class="pink">8 Марта</span>. Праздник, который вы заслужили ничуть не меньше,
+      ведь каждый день вы <span class="highlight">несёте свою тягу</span> — 
+      в голосовых каналах, в чатах и в сердцах друг друга.<br><br>
+
+      Пусть сегодня ваши <span class="pink">штанги будут лёгкими</span>,
+      пинги — только добрыми, а голосовые каналы полнятся 
+      <span class="highlight">только правильной музыкой</span>.<br><br>
+
+      Вы — <span class="pink">цвет этого сервера</span>. Его сила. Его душа.
+      И пусть каждый из вас знает: вы <span class="highlight">любимы и уважаемы</span> 
+      так, как Билли Херингтону не снилось. 🌹
+    </p>
+  </div>
+
+  <div class="quote-block">
+    <div class="quote">
+      <div class="quote-text">«Настоящий мужик — тот, кто первым заходит в голосовой и последним выходит. Даже в полночь. Даже один.»</div>
+      <div class="quote-author">— Мудрость сервера</div>
+    </div>
+    <div class="quote">
+      <div class="quote-text">«Не важно какой у тебя пинг. Важно какое у тебя сердце.»</div>
+      <div class="quote-author">— Билли Херингтон, вероятно</div>
+    </div>
+    <div class="quote">
+      <div class="quote-text">«Right here, right now — все мужики сервера собрались вместе. И это прекрасно.»</div>
+      <div class="quote-author">— Гачи-философия</div>
+    </div>
+  </div>
+
+  <div class="bottom-text">С ПРАЗДНИКОМ, БРАТЬЯ! 🌹</div>
+
+  <div class="emoji-row">💪🌹💪🌹💪</div>
+
+  <button class="btn" id="mainBtn" onclick="celebrate(event)">ОТПРАЗДНОВАТЬ 💪</button>
+
+  <div class="footer">SERVER BROTHERHOOD EDITION • 8 MARCH • RIGHT HERE RIGHT NOW</div>
+</div>
+
+<script>
+  // Floating emojis setup
+  const emojis = ['💪','🌹','✨','🔱','👑','💫','🌸','⚡'];
+  const container = document.getElementById('floaties');
+  for(let i = 0; i < 20; i++) {
+    const el = document.createElement('div');
+    el.className = 'floaty';
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.animationDuration = (8 + Math.random() * 12) + 's';
+    el.style.animationDelay = (Math.random() * 10) + 's';
+    el.style.fontSize = (1 + Math.random() * 2) + 'rem';
+    container.appendChild(el);
+  }
+
+  // Celebration burst
+  function celebrate(e) {
+    const btn = document.getElementById('mainBtn');
+    btn.textContent = 'С ПРАЗДНИКОМ! 🌹';
+    const celebEmojis = ['💪','🌹','✨','🎉','👑','💫','🔥','🌸','⚡','🎊'];
+    for(let i = 0; i < 30; i++) {
+      setTimeout(() => {
+        const burst = document.createElement('div');
+        burst.className = 'burst';
+        burst.textContent = celebEmojis[Math.floor(Math.random() * celebEmojis.length)];
+        const angle = Math.random() * 360;
+        const dist = 100 + Math.random() * 250;
+        burst.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+        burst.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+        burst.style.left = e.clientX + 'px';
+        burst.style.top = e.clientY + 'px';
+        document.body.appendChild(burst);
+        setTimeout(() => burst.remove(), 1200);
+      }, i * 30);
+    }
+    setTimeout(() => { btn.textContent = 'ОТПРАЗДНОВАТЬ 💪'; }, 3000);
+  }
+</script>
+</body>
+</html>
